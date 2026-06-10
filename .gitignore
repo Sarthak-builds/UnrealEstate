@@ -44,3 +44,21 @@ yarn-error.*
 env
 .env.local
 
+# IDEs and editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local tool settings
+.claude/
+
+# System files
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+desktop.ini
+

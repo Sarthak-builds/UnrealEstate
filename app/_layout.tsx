@@ -1,59 +1,29 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
-import 'react-native-reanimated';
+ import { useEffect } from "react";
+    import { useFonts, Rubik_400Regular, Rubik_500Medium,
+  Rubik_700Bold } from "@expo-google-fonts/rubik";
+    import * as SplashScreen from "expo-splash-screen";
+    import { Stack } from "expo-router";
+    import "../global.css";
 
-import { useColorScheme } from '@/components/useColorScheme';
+    SplashScreen.preventAutoHideAsync(); // loading time, expo bundle and all ke pehle we need it. either use logo for better UX. 
 
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from 'expo-router';
+    export default function RootLayout() {
+      const [loaded, error] = useFonts({
+        Rubik_400Regular,
+        Rubik_500Medium,
+        Rubik_700Bold,
+      });
 
-export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
-  initialRouteName: '(tabs)',
-};
+      useEffect(()=> {
+        if(loaded || error) {
+            SplashScreen.hideAsync(); //yaha manually hata diiya
+        }
+      }, [loaded, error]);
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
-SplashScreen.preventAutoHideAsync();
+      if (!loaded && !error) {
+        return null;
+      }
 
-export default function RootLayout() {
-  const [loaded, error] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-    ...FontAwesome.font,
-  });
 
-  // Expo Router uses Error Boundaries to catch errors in the navigation tree.
-  useEffect(() => {
-    if (error) throw error;
-  }, [error]);
-
-  useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
+      return <Stack screenOptions={{headerShown:false}}/>
     }
-  }, [loaded]);
-
-  if (!loaded) {
-    return null;
-  }
-
-  return <RootLayoutNav />;
-}
-
-function RootLayoutNav() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
-      </Stack>
-    </ThemeProvider>
-  );
-}

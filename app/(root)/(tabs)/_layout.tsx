@@ -2,9 +2,10 @@ import React from 'react';
 import { NativeTabs, Icon, Label, VectorIcon, } from 'expo-router/unstable-native-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { useUserStore } from '@/store/userStore';
+import { Platform } from 'react-native';
 import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { FilterModal } from '@/components/FilterModal';
+// import { FilterModal } from '@/components/FilterModal';
 
 export function AndroidTabs() {
   const isAdmin = useUserStore((state) => state.isAdmin);
@@ -123,11 +124,11 @@ export function IOSTabs() {
 }
 
 export default function Tabslayout() {
-  // return Platform.OS==="ios"? <IOSTabs></IOSTabs>: <AndroidTabs></AndroidTabs>;
+  return Platform.OS==="ios"? <IOSTabs></IOSTabs>: <AndroidTabs></AndroidTabs>;
   return (
     <>
-      <AndroidTabs />
-      <FilterModal />
+      {/* <AndroidTabs />
+      <FilterModal /> */}
     </>
   );
 }

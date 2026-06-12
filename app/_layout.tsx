@@ -3,7 +3,7 @@ import { useFonts, Rubik_400Regular, Rubik_500Medium, Rubik_700Bold } from "@exp
 import * as SplashScreen from "expo-splash-screen";
 import { Stack } from "expo-router";
 import { ClerkProvider } from "@clerk/clerk-expo";
-import tokenCache from "../lib/clerk";
+import tokenCache from "@/lib/clerk";
 import "../global.css";
 
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!;
